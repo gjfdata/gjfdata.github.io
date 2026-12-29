@@ -4,7 +4,7 @@
   var card=document.querySelector('[data-card]'),root=list.getAttribute('href');
   // 고정 페이지(latest/)는 주소에 날짜가 없어 카드 경로에서 읽는다
   var m=((card?card.getAttribute('data-card'):'')+location.pathname).match(/daily\/(\d{4}-\d{2}-\d{2})\//);if(!m)return;
-  var box=list.parentNode,sub=document.querySelector('.w>.views')||document.querySelector('.w>.sub');
+  var box=list.parentNode,sub=document.querySelector('.w>.sub');
   sub.parentNode.insertBefore(box,sub.nextSibling); // 화면에 보이는 순서와 키보드 이동 순서를 맞춘다
   list.textContent='날짜 고르기';list.href=root+'#'+m[1];
   fetch(root).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
