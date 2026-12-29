@@ -1,19 +1,33 @@
-/* 목록 페이지(index.html) 전용: 최신호 + 연도·월 선택 + 달력 */
-.latest{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:14px 16px;color:var(--fg);text-decoration:none}
-.latest em{font-style:normal;font-size:13px;font-weight:700;color:var(--ac)}
-.latest b{display:block;font-size:17px}.latest .s{margin-top:0}
-.cal{margin:24px 0 20px}
-.cal h2{font-size:18px;margin:0;letter-spacing:-.03em}
-.cal h2 small{font-size:13px;font-weight:400;color:var(--mut);margin-left:8px;letter-spacing:-.02em}
-.cal button{font:inherit;letter-spacing:inherit;color:var(--fg);background:none;border:1px solid transparent;border-radius:8px;min-height:44px;cursor:pointer}
-.cal button:disabled{color:var(--mut);opacity:.5;cursor:default}
-.cal button[aria-pressed=true]{background:var(--ac);color:var(--card);font-weight:700}
-.years{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}.years button{padding:0 14px;font-size:17px;font-weight:700}
-.months{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:22px}
-@media(min-width:560px){.months{grid-template-columns:repeat(12,1fr)}}
-.cal table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:4px;margin:8px 0 0}
-.cal th{font-size:13px;font-weight:400;color:var(--mut);padding:4px 0}
-.cal td{height:52px;padding:0;text-align:center;color:var(--mut);font-variant-numeric:tabular-nums}
-.cal td a{display:flex;align-items:center;justify-content:center;height:100%;border:1px solid var(--ln);border-radius:8px;background:var(--card);color:var(--ac);font-size:17px;font-weight:800;text-decoration:none}
-@media(hover:hover){.latest:hover,.cal td a:hover{border-color:var(--ac)}.cal button:not(:disabled):not([aria-pressed=true]):hover{border-color:var(--ln)}}
-.latest:focus-visible,.cal a:focus-visible,.cal button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+/* 목록 페이지(index.html) 전용: 왼쪽 달력에서 날짜를 고르면 오른쪽에 그날 카드와 제목이 보인다 */
+.w.wide{max-width:1040px}
+.arc{margin:8px 0 28px;display:grid;gap:28px}
+.arc h2{margin:0;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.arc button{font:inherit;letter-spacing:inherit;color:var(--fg);background:none;border:1px solid transparent;border-radius:8px;min-height:44px;padding:0;cursor:pointer}
+.arc button:disabled{color:var(--mut);opacity:.5;cursor:default}
+.arc button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--card);font-weight:800}
+.arc button:focus-visible,.arc a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+
+.years{display:flex;flex-wrap:wrap;gap:4px}.arc .years button{padding:0 14px;font-weight:700}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:4px 0 18px}
+.calhead{display:flex;align-items:center;justify-content:space-between;min-height:44px}.calhead h2{font-size:18px}
+.arc .newest{padding:0 12px;font-size:14px;font-weight:700;color:var(--ac);border-color:var(--ln)}
+.cal table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:3px}
+.cal th{font-size:13px;font-weight:400;color:var(--mut);padding:2px 0}
+.cal td{height:44px;padding:0;text-align:center;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+.arc td button{display:block;width:100%;height:100%;background:var(--card);border-color:var(--ln);color:var(--ac);font-weight:700}
+
+.dayhead{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;margin-bottom:10px}
+.dayhead h2{font-size:22px;text-align:center}.arc .dayhead button{font-size:26px;line-height:1;border-color:var(--ln);background:var(--card)}
+.sheet{display:block;border:1px solid var(--ln);border-radius:12px;overflow:hidden;background:var(--card)}
+.sheet img{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.day{scroll-margin-top:14px}.day .btn{display:block;text-align:center;margin:12px 0 0}
+.titles{margin:16px 0 0;font-size:15px;min-height:360px}
+.titles li{display:grid;grid-template-columns:26px 1fr;gap:6px;background:none;border:0;border-radius:0;padding:5px 0;margin:0;word-break:keep-all}
+.titles span{color:var(--mut);font-variant-numeric:tabular-nums}
+.titles p{color:var(--mut);margin:0}
+
+@media(min-width:900px){
+  .arc{grid-template-columns:340px 1fr;gap:44px;align-items:start}
+  .cal{position:sticky;top:20px}
+}
+@media(hover:hover){.sheet:hover,.arc td button:hover,.arc .dayhead button:not(:disabled):hover,.arc .newest:hover,.years button:hover,.months button:not(:disabled):hover{border-color:var(--ac)}}
