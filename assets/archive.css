@@ -1,0 +1,19 @@
+/* 목록 페이지(index.html) 전용: 최신호 + 연도·월 선택 + 달력 */
+.latest{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:14px 16px;color:var(--fg);text-decoration:none}
+.latest em{font-style:normal;font-size:13px;font-weight:700;color:var(--ac)}
+.latest b{display:block;font-size:17px}.latest .s{margin-top:0}
+.cal{margin:24px 0 20px}
+.cal h2{font-size:18px;margin:0;letter-spacing:-.03em}
+.cal h2 small{font-size:13px;font-weight:400;color:var(--mut);margin-left:8px;letter-spacing:-.02em}
+.cal button{font:inherit;letter-spacing:inherit;color:var(--fg);background:none;border:1px solid transparent;border-radius:8px;min-height:44px;cursor:pointer}
+.cal button:disabled{color:var(--mut);opacity:.5;cursor:default}
+.cal button[aria-pressed=true]{background:var(--ac);color:var(--card);font-weight:700}
+.years{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}.years button{padding:0 14px;font-size:17px;font-weight:700}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:22px}
+@media(min-width:560px){.months{grid-template-columns:repeat(12,1fr)}}
+.cal table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:4px;margin:8px 0 0}
+.cal th{font-size:13px;font-weight:400;color:var(--mut);padding:4px 0}
+.cal td{height:52px;padding:0;text-align:center;color:var(--mut);font-variant-numeric:tabular-nums}
+.cal td a{display:flex;align-items:center;justify-content:center;height:100%;border:1px solid var(--ln);border-radius:8px;background:var(--card);color:var(--ac);font-size:17px;font-weight:800;text-decoration:none}
+@media(hover:hover){.latest:hover,.cal td a:hover{border-color:var(--ac)}.cal button:not(:disabled):not([aria-pressed=true]):hover{border-color:var(--ln)}}
+.latest:focus-visible,.cal a:focus-visible,.cal button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
