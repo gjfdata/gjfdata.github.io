@@ -3,7 +3,9 @@
 // 날짜도 UTC로 잡는다(일간 = 한국 시간 오전 9시부터 다음 날 오전 9시 전까지). 한국 날짜로 잡으면 0~9시에 일간이 0으로 나온다.
 (function(){
   var C='https://gjf-graphicnews.goatcounter.com';
-  var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter',C+'/count');document.head.appendChild(s);
+  var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter',C+'/count');
+  // stats.gjf.or.kr/news처럼 다른 사이트 화면 안에 끼워 보여 줄 때도 조회수를 센다(기본값은 세지 않음)
+  s.setAttribute('data-goatcounter-settings','{"allow_frame":true}');document.head.appendChild(s);
   function ymd(d){return d.toISOString().slice(0,10);}
   // GoatCounter는 같은 주소의 응답을 4시간 넘게 묵혀 두기도 한다. 끝 날짜를 매시간 하루씩 미래로 밀어
   // 주소를 바꾸면(미래 날짜라 숫자는 같음) 매시간 새로 계산된 값을 받는다.
