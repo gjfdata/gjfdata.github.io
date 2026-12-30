@@ -21,5 +21,46 @@ ul.items{list-style:disc;margin:8px 0 0;padding-left:18px;font-size:13px;color:v
 .lb .x,.lb .pv2,.lb .nx{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;width:46px;height:46px;font-size:24px;cursor:pointer}
 .lb .x{top:14px;right:14px}.lb .pv2{left:10px;top:50%;transform:translateY(-50%)}.lb .nx{right:10px;top:50%;transform:translateY(-50%)}
 .lb .ct{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#ddd;font-size:14px}
-.views{font-size:12.5px;color:var(--mut);margin:-12px 0 16px}.vw{font-size:12px;color:var(--mut);margin-left:6px;font-weight:400}
-.vnote{font-size:11.2px}
+
+/* 날짜별 페이지(latest 포함): 카드 한 장을 크게 보여주고, 제목을 고르면 그 카드로 바뀐다.
+   HTML은 그대로 두고 배치만 바꾼다. 넓은 화면은 왼쪽 카드·오른쪽 제목과 출처, 좁은 화면은 카드를 옆으로 넘겨 본다. */
+@supports selector(:has(a)){
+.w:has(>.grid),.w:has(>.pv){display:grid;grid-template-columns:minmax(0,1fr);max-width:1040px}
+.w>h1{font-size:clamp(23px,6.8vw,28px);word-break:keep-all}
+.w>p:has(>.list){order:1;margin:0 0 14px;font-size:14px;display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center}
+.w>p>.list,.w>p>.near{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border:1px solid var(--ln);border-radius:8px;background:var(--card);color:var(--ac);font-weight:700;text-decoration:none;white-space:nowrap;grid-column:2}
+.w>p>.near{grid-column:1;justify-self:start;background:none;border-color:transparent;padding:0 4px;font-variant-numeric:tabular-nums}.w>p>.near.nx{grid-column:3;justify-self:end}
+.w>.pv{order:2}.w>.hint{display:none}.w>.cta>div{text-wrap:balance}.w>ol>li>div>b{text-wrap:pretty}.w>ol{order:4;margin:18px 0 24px}.w>.cta{order:5}.w>.note{order:6}
+
+.w>.grid{order:2;position:relative;display:flex;gap:10px;margin:0 -16px;padding:0 16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.w>.grid::-webkit-scrollbar{display:none}
+.w>.grid button{flex:0 0 min(88%,440px);scroll-snap-align:center;border-radius:12px}
+.w>.grid span{display:none}
+.bar{order:3;display:flex;align-items:center;justify-content:center;gap:14px;height:44px;margin-top:8px;font-weight:700;font-variant-numeric:tabular-nums}
+.bar span{min-width:64px;text-align:center}
+.bar button{width:44px;height:44px;padding:0;font:inherit;font-size:26px;line-height:1;color:var(--fg);background:var(--card);border:1px solid var(--ln);border-radius:8px;cursor:pointer}
+.bar button:disabled{color:var(--mut);opacity:.5;cursor:default}
+
+.w>ol>li{background:none;border:0;border-top:1px solid var(--ln);border-radius:0;margin:0;padding:12px 10px}
+.w>ol>li>div>b{word-break:keep-all}.w>ol>li>div>b[data-go]{cursor:pointer}
+.w a:focus-visible,.w button:focus-visible,.n button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+
+@media(min-width:900px){
+  /* 카드·넘기기·일자리 통계 안내가 한 화면에 함께 머물도록 카드 크기를 화면 높이에 맞춘다 */
+  .w:has(>.grid),.w:has(>.pv){--cw:clamp(300px,calc((100vh - 240px)*.8),440px);--ch:calc(var(--cw)*1.25);--bar:52px;--cta:132px;grid-template-columns:var(--cw) minmax(0,1fr);column-gap:36px}
+  .w:has(>.pv){--cw:500px;--ch:375px;--bar:0px}
+  .w>*{grid-column:1/-1}
+  .w>.ci{grid-row:1}.w>h1{grid-row:2}.w>.sub{grid-row:3}
+  .w>p.note:has(>.list){grid-row:2/4;grid-column:2;justify-self:end;align-self:center;display:flex;margin:0;gap:10px}
+  .w>p>.list{order:1}.w>p>.near.nx{order:2}
+  .w>.grid,.w>.pv,.w>.bar,.w>.cta{grid-row:5;grid-column:1;position:sticky;align-self:start}
+  .w>.grid,.w>.pv{top:16px;margin:0 0 calc(var(--bar) + var(--cta) + 16px);padding:0;width:var(--cw);height:var(--ch)}
+  .w>.grid{border-radius:12px}.w>.grid button{flex-basis:100%;height:100%}.w>.grid img{height:100%}
+  .w>.bar{top:calc(var(--ch) + 24px);margin:calc(var(--ch) + 8px) 0 calc(var(--cta) + 16px)}
+  .w>.cta{top:calc(var(--ch) + var(--bar) + 32px);margin:calc(var(--ch) + var(--bar) + 16px) 0 0;height:var(--cta);padding:14px 12px;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;word-break:keep-all}
+  .w>ol{grid-row:5;grid-column:2;margin:0}
+  .w>ol>li{border:1px solid transparent;border-top-color:var(--ln);padding:11px 12px}.w>ol>li:first-child{border-top-color:transparent}
+  .w>ol>li.on{background:var(--card);border-color:var(--ac);border-radius:10px}.w>ol>li.on+li{border-top-color:transparent}
+  .w>.note{grid-row:6;margin-top:28px}
+}
+}
