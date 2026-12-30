@@ -41,7 +41,10 @@ function viewer(){
   grid.addEventListener('scroll',function(){mark(at())},{passive:true});
   // 창 크기가 바뀌면 보던 카드 자리를 다시 맞춘다
   window.addEventListener('resize',function(){var k=cur;grid.scrollTo({left:cards[k].offsetLeft-(grid.clientWidth-cards[k].offsetWidth)/2,behavior:'instant'})});
-  rows.forEach(function(r,k){var b=r.querySelector('div>b');if(!b||!cards[k])return;b.setAttribute('data-go','');b.addEventListener('click',function(){pick(k,true)})});
+  // 줄 전체를 누를 수 있게 하되 출처 링크와 번호 버튼은 각자 동작한다. 글자를 끌어 고르는 중에는 바꾸지 않는다
+  rows.forEach(function(r,k){var b=r.querySelector('.n>button');if(!b||!cards[k])return;
+    var im=document.createElement('img');im.alt='';im.loading='lazy';im.src=b.getAttribute('data-card');b.appendChild(im);
+    r.addEventListener('click',function(e){if(e.target.closest('a,button')||String(getSelection()))return;pick(k,true)})});
   mark(at());return to;
 }
 lb.querySelector('.x').onclick=hide;lb.querySelector('.pv2').onclick=function(e){e.stopPropagation();show(i-1)};lb.querySelector('.nx').onclick=function(e){e.stopPropagation();show(i+1)};
