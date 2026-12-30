@@ -13,8 +13,14 @@
 .arc .newest{padding:0 12px;font-size:14px;font-weight:700;color:var(--ac);border-color:var(--ln)}
 .cal table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:3px}
 .cal th{font-size:13px;font-weight:400;color:var(--mut);padding:2px 0}
-.cal td{height:44px;padding:0;text-align:center;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+.cal td{height:46px;line-height:1.2;padding:0;text-align:center;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
 .arc td button{display:block;width:100%;height:100%;background:var(--card);border-color:var(--ln);color:var(--ac);font-weight:700}
+
+/* 토요일은 파랑, 일요일·공휴일은 빨강. 공휴일은 날짜 아래에 이름을 적는다 */
+.cal{--red:#C4302B;--blue:#2B62C4}
+@media(prefers-color-scheme:dark){.cal{--red:#FF8F87;--blue:#7DA7FF}}
+.cal .red,.arc .red button:not([aria-pressed=true]){color:var(--red)}.cal .blue{color:var(--blue)}
+.cal td span{display:block;line-height:1.2}.cal td small{display:block;font-size:10.5px;line-height:1.1;letter-spacing:-.05em;word-break:keep-all;margin-top:1px}
 
 .dayhead{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;margin-bottom:10px}
 .dayhead h2{font-size:22px;text-align:center}.arc .dayhead button{font-size:26px;line-height:1;border-color:var(--ln);background:var(--card)}

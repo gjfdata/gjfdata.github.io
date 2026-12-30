@@ -1,6 +1,15 @@
 // 목록 페이지: index.html의 <ol class="days"> 날짜 목록을 읽어 달력을 그리고, 고른 날짜의 카드 미리보기와 제목을 보여준다.
 // 새 날짜는 목록에 <li> 한 줄만 추가하면 된다. 제목은 그 날짜 페이지에서 그때그때 읽어 오므로 따로 만들 파일이 없다.
 // 이 파일이 실행되지 않으면 원래 목록이 그대로 보인다.
+// 공휴일(대체공휴일 포함): 우주항공청 월력요항 기준. 임시공휴일이 생기거나 해가 바뀌면 여기에 더한다.
+var HOLIDAYS={
+  '2026-12-25':'성탄절',
+  '2027-01-01':'신정','2027-02-06':'설 연휴','2027-02-07':'설날','2027-02-08':'설 연휴','2027-02-09':'대체 휴일','2027-03-01':'삼일절',
+  '2027-05-01':'노동절','2027-05-03':'대체 휴일','2027-05-05':'어린이날','2027-05-13':'부처님 오신날','2027-06-06':'현충일',
+  '2027-07-17':'제헌절','2027-07-19':'대체 휴일','2027-08-15':'광복절','2027-08-16':'대체 휴일',
+  '2027-09-14':'추석 연휴','2027-09-15':'추석','2027-09-16':'추석 연휴','2027-10-03':'개천절','2027-10-04':'대체 휴일',
+  '2027-10-09':'한글날','2027-10-11':'대체 휴일','2027-12-25':'성탄절','2027-12-27':'대체 휴일'
+};
 function showArchive(){
   var ol=document.querySelector('ol.days'), days={}, months={};
   [].forEach.call(ol.querySelectorAll('a[href^="daily/"]'),function(a){
@@ -47,14 +56,16 @@ function showArchive(){
     if(!cur||cur.slice(0,7)!==ym){
       table.textContent='';
       var row=table.createTHead().insertRow();
-      '일월화수목금토'.split('').forEach(function(w){var th=el('th','',w);th.scope='col';row.appendChild(th);});
+      '일월화수목금토'.split('').forEach(function(w){var th=el('th',w==='일'?'red':w==='토'?'blue':'',w);th.scope='col';row.appendChild(th);});
       var body=table.createTBody(), first=new Date(y,m-1,1).getDay(), n=new Date(y,m,0).getDate();
       // 달을 바꿔도 아래 내용이 흔들리지 않게 늘 6주로 그린다
       for(var c=0;c<42;c++){
         if(c%7===0)row=body.insertRow();
         var td=row.insertCell(), k=c-first+1, id=ym+'-'+pad(k); if(k<1||k>n)continue;
-        if(!days[id]){td.textContent=k;continue;}
-        var b=btn('',k,function(){pick(this.value,true);}); b.value=id; b.setAttribute('aria-label',label(id)); td.appendChild(b);
+        var hol=HOLIDAYS[id]; td.className=hol||c%7===0?'red':c%7===6?'blue':'';
+        var box=td;
+        if(days[id]){box=btn('','',function(){pick(this.value,true);}); box.value=id; box.setAttribute('aria-label',label(id)+(hol?' '+hol:'')); td.appendChild(box);}
+        box.appendChild(el('span','',k)); if(hol)box.appendChild(el('small','',hol));
       }
     }
     [].forEach.call(table.querySelectorAll('button'),function(b){press(b,b.value===d);});
